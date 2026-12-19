@@ -1,0 +1,719 @@
+[
+ {
+  "model": "qwen3.5:9b-q4_K_M",
+  "load_ms": 4449,
+  "results": [
+   {
+    "difficulty": "easy",
+    "question": "How many customers do we have?",
+    "sql": "SELECT COUNT(*) AS customer_count FROM customers;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 10684.1,
+    "model_ms": [
+     10665.7
+    ],
+    "error": null,
+    "output_tokens": 10
+   },
+   {
+    "difficulty": "easy",
+    "question": "List the names of customers in Bengaluru.",
+    "sql": "SELECT c.name\nFROM customers c\nWHERE c.city = 'Bengaluru';",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 5881.8,
+    "model_ms": [
+     5878.9
+    ],
+    "error": null,
+    "output_tokens": 19
+   },
+   {
+    "difficulty": "easy",
+    "question": "How many customers are in each segment?",
+    "sql": "SELECT segment, COUNT(*) AS customer_count\nFROM customers\nGROUP BY segment;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 5583.5,
+    "model_ms": [
+     5580.6
+    ],
+    "error": null,
+    "output_tokens": 17
+   },
+   {
+    "difficulty": "easy",
+    "question": "What are the 5 most expensive products? Show name and list price.",
+    "sql": "SELECT p.name, p.list_price\nFROM products p\nORDER BY p.list_price DESC\nLIMIT 5;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 5942.4,
+    "model_ms": [
+     5940.0
+    ],
+    "error": null,
+    "output_tokens": 24
+   },
+   {
+    "difficulty": "easy",
+    "question": "How many orders were placed in 2023?",
+    "sql": "SELECT COUNT(*) AS order_count\nFROM orders\nWHERE order_date >= DATE '2023-01-01' AND order_date < DATE '2024-01-01';",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 7049.9,
+    "model_ms": [
+     7047.6
+    ],
+    "error": null,
+    "output_tokens": 45
+   },
+   {
+    "difficulty": "easy",
+    "question": "How many orders are still open?",
+    "sql": "SELECT COUNT(*) AS open_orders_count\nFROM orders\nWHERE status = 'Open';",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 5561.7,
+    "model_ms": [
+     5559.4
+    ],
+    "error": null,
+    "output_tokens": 18
+   },
+   {
+    "difficulty": "easy",
+    "question": "How many customers have a negative account balance?",
+    "sql": "SELECT COUNT(*) FROM customers WHERE account_balance < 0;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 5275.2,
+    "model_ms": [
+     5272.3
+    ],
+    "error": null,
+    "output_tokens": 13
+   },
+   {
+    "difficulty": "easy",
+    "question": "What is the average discount on order lines with more than 40 units?",
+    "sql": "SELECT AVG(discount) AS avg_discount\nFROM order_items\nWHERE quantity > 40;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 5743.7,
+    "model_ms": [
+     5740.7
+    ],
+    "error": null,
+    "output_tokens": 21
+   },
+   {
+    "difficulty": "easy",
+    "question": "How many order lines were received later than promised?",
+    "sql": "SELECT COUNT(*) \nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nWHERE oi.receipt_date > oi.commit_date;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 6334.2,
+    "model_ms": [
+     6329.6
+    ],
+    "error": null,
+    "output_tokens": 32
+   },
+   {
+    "difficulty": "easy",
+    "question": "Which green plumbing products do we sell?",
+    "sql": "SELECT p.name, p.list_price\nFROM products p\nWHERE p.category = 'Plumbing' AND p.color = 'Green';",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 6231.0,
+    "model_ms": [
+     6228.4
+    ],
+    "error": null,
+    "output_tokens": 28
+   },
+   {
+    "difficulty": "medium",
+    "question": "Net revenue per shipping mode.",
+    "sql": "SELECT ship_mode, SUM(gross_amount * (1 - discount)) AS net_revenue\nFROM order_items\nWHERE line_status IN ('Shipped', 'Open') AND return_status != 'Returned'\nGROUP BY ship_mode\nORDER BY net_revenue DESC;",
+    "valid": true,
+    "correct": false,
+    "attempts": 1,
+    "ms": 7601.3,
+    "model_ms": [
+     7598.8
+    ],
+    "error": null,
+    "output_tokens": 55
+   },
+   {
+    "difficulty": "medium",
+    "question": "Which sales rep took the most orders?",
+    "sql": "SELECT sales_rep, COUNT(*) AS order_count\nFROM orders\nGROUP BY sales_rep\nORDER BY order_count DESC\nLIMIT 1;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 6203.7,
+    "model_ms": [
+     6201.1
+    ],
+    "error": null,
+    "output_tokens": 29
+   },
+   {
+    "difficulty": "medium",
+    "question": "How many suppliers are there in each country? Show the country name.",
+    "sql": "SELECT c.name AS country_name, COUNT(s.supplier_id) AS supplier_count\nFROM countries c\nJOIN suppliers s ON c.country_id = s.country_id\nGROUP BY c.name, c.country_id\nORDER BY c.name;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 7207.3,
+    "model_ms": [
+     7204.2
+    ],
+    "error": null,
+    "output_tokens": 48
+   },
+   {
+    "difficulty": "medium",
+    "question": "Which suppliers are based in Germany?",
+    "sql": "SELECT s.supplier_id, s.name, s.city, s.phone, s.account_balance\nFROM suppliers s\nJOIN countries c ON s.country_id = c.country_id\nWHERE c.name = 'Germany';",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 6972.0,
+    "model_ms": [
+     6964.6
+    ],
+    "error": null,
+    "output_tokens": 43
+   },
+   {
+    "difficulty": "medium",
+    "question": "Which countries have more than 70 customers?",
+    "sql": "SELECT c.name AS country_name, COUNT(DISTINCT cu.customer_id) AS customer_count\nFROM customers cu\nJOIN countries c ON cu.country_id = c.country_id\nGROUP BY c.name, c.country_id\nHAVING COUNT(DISTINCT cu.customer_id) > 70\nORDER BY customer_count DESC;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 8189.4,
+    "model_ms": [
+     8186.2
+    ],
+    "error": null,
+    "output_tokens": 66
+   },
+   {
+    "difficulty": "medium",
+    "question": "Average customer account balance per region.",
+    "sql": "SELECT r.name AS region, ROUND(AVG(c.account_balance), 2) AS avg_account_balance\nFROM customers c\nJOIN countries co ON c.country_id = co.country_id\nJOIN regions r ON co.region_id = r.region_id\nGROUP BY r.name\nORDER BY r.name;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 7861.3,
+    "model_ms": [
+     7857.3
+    ],
+    "error": null,
+    "output_tokens": 60
+   },
+   {
+    "difficulty": "medium",
+    "question": "Total value of orders per customer segment in 2022.",
+    "sql": "SELECT c.segment, SUM(o.total_price) AS total_value\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE EXTRACT(YEAR FROM o.order_date) = 2022\nGROUP BY c.segment\nORDER BY total_value DESC;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 7721.2,
+    "model_ms": [
+     7718.1
+    ],
+    "error": null,
+    "output_tokens": 58
+   },
+   {
+    "difficulty": "medium",
+    "question": "How many returned order lines are there per product category?",
+    "sql": "SELECT p.category, COUNT(*) AS returned_lines\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nWHERE oi.return_status = 'Returned'\nGROUP BY p.category;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 6865.4,
+    "model_ms": [
+     6862.1
+    ],
+    "error": null,
+    "output_tokens": 42
+   },
+   {
+    "difficulty": "medium",
+    "question": "Top 10 brands by units sold.",
+    "sql": "SELECT p.brand, SUM(oi.quantity) AS units_sold\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nGROUP BY p.brand\nORDER BY units_sold DESC\nLIMIT 10;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 6906.9,
+    "model_ms": [
+     6902.6
+    ],
+    "error": null,
+    "output_tokens": 47
+   },
+   {
+    "difficulty": "medium",
+    "question": "What is the average unit cost suppliers charge for brass products?",
+    "sql": "SELECT AVG(ps.unit_cost) AS avg_unit_cost\nFROM products p\nJOIN product_suppliers ps ON p.product_id = ps.product_id\nWHERE p.material = 'Brass';",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 6357.1,
+    "model_ms": [
+     6353.9
+    ],
+    "error": null,
+    "output_tokens": 38
+   },
+   {
+    "difficulty": "medium",
+    "question": "Total units in stock per supplier country.",
+    "sql": "SELECT s.country_id, c.name AS country_name, SUM(ps.stock_qty) AS total_units_in_stock\nFROM suppliers s\nJOIN countries c ON s.country_id = c.country_id\nJOIN product_suppliers ps ON s.supplier_id = ps.supplier_id\nGROUP BY s.country_id, c.name\nORDER BY total_units_in_stock DESC;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 7409.7,
+    "model_ms": [
+     7405.7
+    ],
+    "error": null,
+    "output_tokens": 72
+   },
+   {
+    "difficulty": "hard",
+    "question": "Which customers from India placed urgent orders?",
+    "sql": "SELECT c.customer_id, c.name, o.order_id, o.order_date\nFROM customers c\nJOIN countries co ON c.country_id = co.country_id\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE co.name = 'India' AND o.priority = 'Urgent';",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 7894.4,
+    "model_ms": [
+     7890.6
+    ],
+    "error": null,
+    "output_tokens": 61
+   },
+   {
+    "difficulty": "hard",
+    "question": "Net revenue per customer country for order lines shipped by truck.",
+    "sql": "SELECT c.country_id, c.name AS country_name, SUM(oi.gross_amount * (1 - oi.discount)) AS net_revenue\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN customers cu ON o.customer_id = cu.customer_id\nJOIN countries c ON cu.country_id = c.country_id\nWHERE oi.line_status = 'Shipped' AND oi.ship_mode = 'Truck'\nGROUP BY c.country_id, c.name\nORDER BY net_revenue DESC;",
+    "valid": true,
+    "correct": false,
+    "attempts": 1,
+    "ms": 10345.4,
+    "model_ms": [
+     10340.7
+    ],
+    "error": null,
+    "output_tokens": 106
+   },
+   {
+    "difficulty": "hard",
+    "question": "Net revenue per product category from customers in Europe, highest first.",
+    "sql": "SELECT p.category, SUM(oi.gross_amount * (1 - oi.discount)) AS net_revenue\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nJOIN customers c ON EXISTS (SELECT 1 FROM orders o WHERE o.order_id = oi.order_id AND o.customer_id = c.customer_id)\nJOIN countries co ON c.country_id = co.country_id\nJOIN regions r ON co.region_id = r.region_id\nWHERE r.name = 'Europe' AND oi.line_status IN ('Shipped', 'Open')\nGROUP BY p.category\nORDER BY net_revenue DESC;",
+    "valid": false,
+    "correct": false,
+    "attempts": 2,
+    "ms": 17047.2,
+    "model_ms": [
+     10248.0,
+     6792.5
+    ],
+    "error": "subqueries is not supported yet (see docs/01-requirements.md, FR-4)",
+    "output_tokens": 246
+   },
+   {
+    "difficulty": "hard",
+    "question": "For each supplier country, how many units of door hardware did they ship in 2024?",
+    "sql": "SELECT c.name AS country_name, SUM(oi.quantity) AS total_units_shipped\nFROM order_items oi\nJOIN suppliers s ON oi.supplier_id = s.supplier_id\nJOIN countries c ON s.country_id = c.country_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE p.category = 'Door hardware'\n  AND EXTRACT(YEAR FROM oi.ship_date) = 2024\nGROUP BY c.name\nORDER BY total_units_shipped DESC;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 8996.6,
+    "model_ms": [
+     8992.0
+    ],
+    "error": null,
+    "output_tokens": 102
+   }
+  ]
+ },
+ {
+  "model": "qwen2.5-coder:1.5b",
+  "load_ms": 2,
+  "results": [
+   {
+    "difficulty": "easy",
+    "question": "How many customers do we have?",
+    "sql": "SELECT COUNT(DISTINCT customer_id) FROM customers;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 2180.3,
+    "model_ms": [
+     2178.2
+    ],
+    "error": null,
+    "output_tokens": 11
+   },
+   {
+    "difficulty": "easy",
+    "question": "List the names of customers in Bengaluru.",
+    "sql": "SELECT DISTINCT T1.name FROM customers AS T1 INNER JOIN regions AS T2 ON T1.country_id = T2.region_id WHERE T2.name = 'Bengaluru';",
+    "valid": true,
+    "correct": false,
+    "attempts": 1,
+    "ms": 479.3,
+    "model_ms": [
+     476.4
+    ],
+    "error": null,
+    "output_tokens": 42
+   },
+   {
+    "difficulty": "easy",
+    "question": "How many customers are in each segment?",
+    "sql": "SELECT \n  segment, \n  COUNT(*) AS customer_count\nFROM \n  customers\nGROUP BY \n  segment;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 325.4,
+    "model_ms": [
+     323.1
+    ],
+    "error": null,
+    "output_tokens": 29
+   },
+   {
+    "difficulty": "easy",
+    "question": "What are the 5 most expensive products? Show name and list price.",
+    "sql": "SELECT p.name, p.list_price\nFROM products p\nJOIN product_suppliers ps ON p.product_id = ps.product_id\nORDER BY ps.unit_cost DESC\nLIMIT 5;",
+    "valid": true,
+    "correct": false,
+    "attempts": 1,
+    "ms": 529.4,
+    "model_ms": [
+     526.3
+    ],
+    "error": null,
+    "output_tokens": 42
+   },
+   {
+    "difficulty": "easy",
+    "question": "How many orders were placed in 2023?",
+    "sql": "SELECT COUNT(DISTINCT order_id) FROM orders WHERE EXTRACT(YEAR FROM order_date) = 2023;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 356.8,
+    "model_ms": [
+     354.5
+    ],
+    "error": null,
+    "output_tokens": 26
+   },
+   {
+    "difficulty": "easy",
+    "question": "How many orders are still open?",
+    "sql": "SELECT COUNT(DISTINCT T1.order_id) AS open_orders\nFROM orders AS T1\nJOIN order_items AS T2 ON T1.order_id = T2.order_id\nWHERE T2.line_status = 'Open' AND T1.status = 'Open';",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 680.9,
+    "model_ms": [
+     677.9
+    ],
+    "error": null,
+    "output_tokens": 59
+   },
+   {
+    "difficulty": "easy",
+    "question": "How many customers have a negative account balance?",
+    "sql": "SELECT COUNT(DISTINCT customer_id) FROM customers WHERE account_balance < 0;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 253.6,
+    "model_ms": [
+     250.9
+    ],
+    "error": null,
+    "output_tokens": 22
+   },
+   {
+    "difficulty": "easy",
+    "question": "What is the average discount on order lines with more than 40 units?",
+    "sql": "SELECT AVG(discount) AS average_discount\nFROM order_items\nWHERE quantity > 40;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 302.8,
+    "model_ms": [
+     300.6
+    ],
+    "error": null,
+    "output_tokens": 25
+   },
+   {
+    "difficulty": "easy",
+    "question": "How many order lines were received later than promised?",
+    "sql": "SELECT COUNT(DISTINCT order_id) AS late_order_lines\nFROM order_items\nWHERE commit_date > receipt_date;",
+    "valid": true,
+    "correct": false,
+    "attempts": 1,
+    "ms": 327.0,
+    "model_ms": [
+     324.7
+    ],
+    "error": null,
+    "output_tokens": 29
+   },
+   {
+    "difficulty": "easy",
+    "question": "Which green plumbing products do we sell?",
+    "sql": "SELECT p.name\nFROM products p\nJOIN product_suppliers ps ON p.product_id = ps.product_id\nJOIN suppliers s ON ps.supplier_id = s.supplier_id\nJOIN countries c ON s.country_id = c.country_id\nWHERE p.category = 'Plumbing' AND p.color = 'Green';",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 808.3,
+    "model_ms": [
+     804.1
+    ],
+    "error": null,
+    "output_tokens": 68
+   },
+   {
+    "difficulty": "medium",
+    "question": "Net revenue per shipping mode.",
+    "sql": "SELECT \n  ship_mode, \n  SUM(gross_amount * (1 - discount)) AS net_revenue\nFROM \n  order_items\nJOIN \n  orders ON order_items.order_id = orders.order_id\nJOIN \n  countries ON orders.country_id = countries.country_id\nGROUP BY \n  ship_mode;",
+    "valid": false,
+    "correct": false,
+    "attempts": 2,
+    "ms": 1607.3,
+    "model_ms": [
+     825.0,
+     775.8
+    ],
+    "error": "column 'country_id' does not exist in orders (orders); did you mean 'customer_id'?",
+    "output_tokens": 136
+   },
+   {
+    "difficulty": "medium",
+    "question": "Which sales rep took the most orders?",
+    "sql": "SELECT T1.sales_rep\nFROM orders AS T1\nJOIN customers AS T2 ON T1.customer_id = T2.customer_id\nGROUP BY T1.sales_rep\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+    "valid": true,
+    "correct": false,
+    "attempts": 1,
+    "ms": 545.8,
+    "model_ms": [
+     543.1
+    ],
+    "error": null,
+    "output_tokens": 50
+   },
+   {
+    "difficulty": "medium",
+    "question": "How many suppliers are there in each country? Show the country name.",
+    "sql": "SELECT countries.name, COUNT(suppliers.supplier_id) AS supplier_count\nFROM countries\nJOIN suppliers ON countries.country_id = suppliers.country_id\nGROUP BY countries.name;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 465.0,
+    "model_ms": [
+     462.1
+    ],
+    "error": null,
+    "output_tokens": 40
+   },
+   {
+    "difficulty": "medium",
+    "question": "Which suppliers are based in Germany?",
+    "sql": "SELECT s.name\nFROM suppliers s\nJOIN countries c ON s.country_id = c.country_id\nWHERE c.name = 'Germany';",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 376.0,
+    "model_ms": [
+     373.1
+    ],
+    "error": null,
+    "output_tokens": 32
+   },
+   {
+    "difficulty": "medium",
+    "question": "Which countries have more than 70 customers?",
+    "sql": "SELECT countries.name\nFROM countries\nJOIN customers ON countries.country_id = customers.country_id\nGROUP BY countries.name\nHAVING COUNT(customers.customer_id) > 70;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 492.7,
+    "model_ms": [
+     489.7
+    ],
+    "error": null,
+    "output_tokens": 41
+   },
+   {
+    "difficulty": "medium",
+    "question": "Average customer account balance per region.",
+    "sql": "SELECT \n  regions.name AS region_name,\n  AVG(customers.account_balance) AS avg_account_balance\nFROM \n  countries\nJOIN \n  regions ON countries.region_id = regions.region_id\nJOIN \n  customers ON countries.country_id = customers.country_id\nGROUP BY \n  regions.name;",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 784.1,
+    "model_ms": [
+     779.4
+    ],
+    "error": null,
+    "output_tokens": 64
+   },
+   {
+    "difficulty": "medium",
+    "question": "Total value of orders per customer segment in 2022.",
+    "sql": "SELECT \n  customers.segment, \n  SUM(order_items.gross_amount) AS total_value\nFROM \n  customers\nJOIN \n  orders ON customers.customer_id = orders.customer_id\nJOIN \n  order_items ON orders.order_id = order_items.order_id\nWHERE \n  EXTRACT(YEAR FROM order_items.ship_date) = 2022\nGROUP BY \n  customers.segment;",
+    "valid": true,
+    "correct": false,
+    "attempts": 1,
+    "ms": 918.2,
+    "model_ms": [
+     914.5
+    ],
+    "error": null,
+    "output_tokens": 84
+   },
+   {
+    "difficulty": "medium",
+    "question": "How many returned order lines are there per product category?",
+    "sql": "SELECT \n  p.category, \n  COUNT(DISTINCT oi.line_no) AS returned_order_lines\nFROM \n  products p\nJOIN \n  order_items oi ON p.product_id = oi.product_id\nWHERE \n  oi.return_status = 'Returned'\nGROUP BY \n  p.category;",
+    "valid": true,
+    "correct": false,
+    "attempts": 1,
+    "ms": 711.0,
+    "model_ms": [
+     708.2
+    ],
+    "error": null,
+    "output_tokens": 64
+   },
+   {
+    "difficulty": "medium",
+    "question": "Top 10 brands by units sold.",
+    "sql": "SELECT p.brand, SUM(ps.stock_qty) AS total_units_sold\nFROM products p\nJOIN product_suppliers ps ON p.product_id = ps.product_id\nGROUP BY p.brand\nORDER BY total_units_sold DESC\nLIMIT 10;",
+    "valid": true,
+    "correct": false,
+    "attempts": 1,
+    "ms": 651.2,
+    "model_ms": [
+     647.4
+    ],
+    "error": null,
+    "output_tokens": 54
+   },
+   {
+    "difficulty": "medium",
+    "question": "What is the average unit cost suppliers charge for brass products?",
+    "sql": "SELECT AVG(unit_cost) AS average_unit_cost\nFROM suppliers\nJOIN product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nJOIN products ON product_suppliers.product_id = products.product_id\nWHERE products.material = 'Brass';",
+    "valid": true,
+    "correct": true,
+    "attempts": 1,
+    "ms": 697.8,
+    "model_ms": [
+     694.3
+    ],
+    "error": null,
+    "output_tokens": 56
+   },
+   {
+    "difficulty": "medium",
+    "question": "Total units in stock per supplier country.",
+    "sql": "SELECT \n  suppliers.country_id,\n  suppliers.name,\n  SUM(product_suppliers.stock_qty) AS total_units_in_stock\nFROM \n  suppliers\nJOIN \n  product_suppliers ON suppliers.supplier_id = product_suppliers.supplier_id\nGROUP BY \n  suppliers.country_id, suppliers.name;",
+    "valid": true,
+    "correct": false,
+    "attempts": 1,
+    "ms": 702.9,
+    "model_ms": [
+     699.9
+    ],
+    "error": null,
+    "output_tokens": 65
+   },
+   {
+    "difficulty": "hard",
+    "question": "Which customers from India placed urgent orders?",
+    "sql": "SELECT DISTINCT c.name\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE c.country_id = (SELECT country_id FROM countries WHERE name = 'India') AND o.priority = 'Urgent';",
+    "valid": false,
+    "correct": false,
+    "attempts": 2,
+    "ms": 1206.4,
+    "model_ms": [
+     598.4,
+     606.4
+    ],
+    "error": "subqueries is not supported yet (see docs/01-requirements.md, FR-4)",
+    "output_tokens": 104
+   },
+   {
+    "difficulty": "hard",
+    "question": "Net revenue per customer country for order lines shipped by truck.",
+    "sql": "SELECT \n  customers.country_id,\n  countries.name,\n  SUM(order_items.gross_amount * (1 - order_items.discount)) AS net_revenue\nFROM \n  customers\nJOIN \n  orders ON customers.customer_id = orders.customer_id\nJOIN \n  order_items ON orders.order_id = order_items.order_id\nWHERE \n  order_items.line_status = 'Shipped' AND order_items.ship_mode = 'Truck'\nGROUP BY \n  customers.country_id, countries.name;",
+    "valid": false,
+    "correct": false,
+    "attempts": 2,
+    "ms": 2395.2,
+    "model_ms": [
+     1246.0,
+     1142.8
+    ],
+    "error": "unknown table or alias 'countries' (tables in this query: customers, orders, order_items)",
+    "output_tokens": 204
+   },
+   {
+    "difficulty": "hard",
+    "question": "Net revenue per product category from customers in Europe, highest first.",
+    "sql": "SELECT \n  p.category, \n  SUM(o.gross_amount * (1 - o.discount)) AS net_revenue\nFROM \n  customers c\nJOIN \n  orders o ON c.customer_id = o.customer_id\nJOIN \n  order_items oi ON o.order_id = oi.order_id\nJOIN \n  products p ON oi.product_id = p.product_id\nJOIN \n  regions r ON c.country_id = r.region_id\nWHERE \n  r.name = 'Europe'\nGROUP BY \n  p.category\nORDER BY \n  net_revenue DESC\nLIMIT 10;",
+    "valid": false,
+    "correct": false,
+    "attempts": 2,
+    "ms": 2825.7,
+    "model_ms": [
+     1354.2,
+     1461.9
+    ],
+    "error": "column 'gross_amount' does not exist in orders (o)",
+    "output_tokens": 246
+   },
+   {
+    "difficulty": "hard",
+    "question": "For each supplier country, how many units of door hardware did they ship in 2024?",
+    "sql": "SELECT \n  suppliers.country_id,\n  SUM(order_items.quantity) AS total_units\nFROM \n  suppliers\nJOIN \n  countries ON suppliers.country_id = countries.country_id\nJOIN \n  order_items ON suppliers.supplier_id = order_items.supplier_id\nJOIN \n  products ON order_items.product_id = products.product_id\nWHERE \n  order_items.ship_mode = 'Ship' AND products.category = 'Door hardware'\nGROUP BY \n  suppliers.country_id;",
+    "valid": true,
+    "correct": false,
+    "attempts": 1,
+    "ms": 1089.0,
+    "model_ms": [
+     1084.8
+    ],
+    "error": null,
+    "output_tokens": 98
+   }
+  ]
+ }
+]

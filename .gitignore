@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+
+# Node / frontend build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local data, catalogue and calibration (regenerate with bench/load_data.py and bench/calibrate.py)
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Course deliverables kept out of the repository (reports, slides, paper)
+docs/report/
+docs/presentation/
+docs/paper/
+*.pdf
+*.docx
+*.pptx
+*.key
+
+# Assistant and editor files
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.cursor/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

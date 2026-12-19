@@ -1,0 +1,272 @@
+{
+ "id": "bench_20261215_202853",
+ "status": "done",
+ "error": null,
+ "started_at": 1797346733.3430452,
+ "finished_at": 1797346749.4176269,
+ "config": {
+  "queries": [
+   "q03",
+   "q08"
+  ],
+  "variants": [
+   "baseline_full",
+   "baseline_pushdown",
+   "optimized"
+  ],
+  "profile": "wan",
+  "repetitions": 3,
+  "warmup": 1,
+  "timeout_s": 120.0,
+  "check_oracle": true
+ },
+ "environment": {
+  "python": "3.14.9",
+  "machine": "arm64",
+  "system": "Darwin",
+  "scale_factor": 0.01,
+  "network": "WAN: 30 ms, 20 MB/s"
+ },
+ "queries": {
+  "q03": "Q3 (TPC-H Q3): biggest unshipped orders of construction customers (PostgreSQL + MongoDB)",
+  "q08": "Q8 (TPC-H Q8): Brazilian suppliers' share of the Americas market for economy anodized steel"
+ },
+ "variants": {
+  "baseline_full": "Baseline 1: fetch everything",
+  "baseline_pushdown": "Baseline 2: filter pushdown",
+  "optimized": "Optimised"
+ },
+ "cells": [
+  {
+   "query": "q03",
+   "variant": "baseline_full",
+   "strategy": "baseline_full",
+   "median_ms": 1341.279,
+   "min_ms": 1324.071,
+   "max_ms": 1373.214,
+   "p90_ms": 1373.214,
+   "stdev_ms": 24.937,
+   "fetch_ms": 1225.154,
+   "network_ms": 519.124,
+   "execute_ms": 112.648,
+   "optimizer_ms": 0.145,
+   "rows_transferred": 76675,
+   "bytes_transferred": 8582489,
+   "semijoin_bytes_sent": 0,
+   "memory_estimate_bytes": 12554736,
+   "intermediate_rows_max": 32260,
+   "fragments": 3,
+   "result_rows": 10,
+   "runs_ms": [
+    1324.071,
+    1341.279,
+    1373.214
+   ],
+   "correct": true,
+   "check": "match (in order)",
+   "join_algorithm": "written",
+   "plans_considered": 5,
+   "semijoins": 0,
+   "notes": []
+  },
+  {
+   "query": "q03",
+   "variant": "baseline_pushdown",
+   "strategy": "baseline_pushdown",
+   "median_ms": 314.25,
+   "min_ms": 298.568,
+   "max_ms": 332.472,
+   "p90_ms": 332.472,
+   "stdev_ms": 16.968,
+   "fetch_ms": 282.942,
+   "network_ms": 139.412,
+   "execute_ms": 27.884,
+   "optimizer_ms": 0.183,
+   "rows_transferred": 39883,
+   "bytes_transferred": 988236,
+   "semijoin_bytes_sent": 0,
+   "memory_estimate_bytes": 1762476,
+   "intermediate_rows_max": 1797,
+   "fragments": 3,
+   "result_rows": 10,
+   "runs_ms": [
+    314.25,
+    298.568,
+    332.472
+   ],
+   "correct": true,
+   "check": "match (in order)",
+   "join_algorithm": "written",
+   "plans_considered": 5,
+   "semijoins": 0,
+   "notes": []
+  },
+  {
+   "query": "q03",
+   "variant": "optimized",
+   "strategy": "optimized",
+   "median_ms": 229.513,
+   "min_ms": 222.944,
+   "max_ms": 229.915,
+   "p90_ms": 229.915,
+   "stdev_ms": 3.914,
+   "fetch_ms": 212.872,
+   "network_ms": 94.019,
+   "execute_ms": 10.497,
+   "optimizer_ms": 0.37,
+   "rows_transferred": 2490,
+   "bytes_transferred": 63296,
+   "semijoin_bytes_sent": 17072,
+   "memory_estimate_bytes": 129728,
+   "intermediate_rows_max": 1797,
+   "fragments": 3,
+   "result_rows": 10,
+   "runs_ms": [
+    229.915,
+    222.944,
+    229.513
+   ],
+   "correct": true,
+   "check": "match (in order)",
+   "join_algorithm": "dp_bushy",
+   "plans_considered": 7,
+   "semijoins": 2,
+   "notes": [
+    "semi-join: fetch f2 (orders_mongo) first, then send its o.order_id values to orders_mongo as a key list on i.order_id \u2014 expected to keep about 49% of f3's rows",
+    "semi-join: fetch f1 (crm_pg) first, then send its c.customer_id values to orders_mongo as a key list on o.customer_id \u2014 expected to keep about 34% of f2's rows"
+   ]
+  },
+  {
+   "query": "q08",
+   "variant": "baseline_full",
+   "strategy": "baseline_full",
+   "median_ms": 1399.623,
+   "min_ms": 1376.2,
+   "max_ms": 1403.988,
+   "p90_ms": 1403.988,
+   "stdev_ms": 14.944,
+   "fetch_ms": 1247.982,
+   "network_ms": 685.919,
+   "execute_ms": 143.77,
+   "optimizer_ms": 0.475,
+   "rows_transferred": 78830,
+   "bytes_transferred": 8918385,
+   "semijoin_bytes_sent": 0,
+   "memory_estimate_bytes": 16379688,
+   "intermediate_rows_max": 4501,
+   "fragments": 8,
+   "result_rows": 2,
+   "runs_ms": [
+    1376.2,
+    1403.988,
+    1399.623
+   ],
+   "correct": true,
+   "check": "match (in order)",
+   "join_algorithm": "written",
+   "plans_considered": 15,
+   "semijoins": 0,
+   "notes": []
+  },
+  {
+   "query": "q08",
+   "variant": "baseline_pushdown",
+   "strategy": "baseline_pushdown",
+   "median_ms": 557.123,
+   "min_ms": 549.382,
+   "max_ms": 563.039,
+   "p90_ms": 563.039,
+   "stdev_ms": 6.849,
+   "fetch_ms": 504.032,
+   "network_ms": 366.18,
+   "execute_ms": 45.504,
+   "optimizer_ms": 0.529,
+   "rows_transferred": 66339,
+   "bytes_transferred": 2523601,
+   "semijoin_bytes_sent": 0,
+   "memory_estimate_bytes": 4930601,
+   "intermediate_rows_max": 366,
+   "fragments": 8,
+   "result_rows": 2,
+   "runs_ms": [
+    563.039,
+    549.382,
+    557.123
+   ],
+   "correct": true,
+   "check": "match (in order)",
+   "join_algorithm": "written",
+   "plans_considered": 15,
+   "semijoins": 0,
+   "notes": []
+  },
+  {
+   "query": "q08",
+   "variant": "optimized",
+   "strategy": "optimized",
+   "median_ms": 93.447,
+   "min_ms": 92.224,
+   "max_ms": 106.677,
+   "p90_ms": 106.677,
+   "stdev_ms": 8.015,
+   "fetch_ms": 80.403,
+   "network_ms": 155.459,
+   "execute_ms": 0.982,
+   "optimizer_ms": 2.527,
+   "rows_transferred": 5279,
+   "bytes_transferred": 109077,
+   "semijoin_bytes_sent": 96,
+   "memory_estimate_bytes": 126645,
+   "intermediate_rows_max": 366,
+   "fragments": 5,
+   "result_rows": 2,
+   "runs_ms": [
+    92.224,
+    106.677,
+    93.447
+   ],
+   "correct": true,
+   "check": "match (in order)",
+   "join_algorithm": "dp_bushy",
+   "plans_considered": 128,
+   "semijoins": 1,
+   "notes": [
+    "semi-join: fetch f2 (catalog_csv) first, then send its p.product_id values to orders_mongo as a key list on i.product_id \u2014 expected to keep about 1% of f3's rows",
+    "joined s, sc inside crm_pg (same source, cheaper than fetching separately)",
+    "joined c, cc, r inside crm_pg (same source, cheaper than fetching separately)"
+   ]
+  }
+ ],
+ "summary": {
+  "baseline_full": {
+   "queries": 2,
+   "correct": 2,
+   "errors": 0,
+   "total_ms": 2740.902,
+   "rows_transferred": 155505,
+   "bytes_transferred": 17500874,
+   "geomean_speedup": 1.0,
+   "geomean_bytes_reduction": 1.0
+  },
+  "baseline_pushdown": {
+   "queries": 2,
+   "correct": 2,
+   "errors": 0,
+   "total_ms": 871.373,
+   "rows_transferred": 106222,
+   "bytes_transferred": 3511837,
+   "geomean_speedup": 3.275,
+   "geomean_bytes_reduction": 5.54
+  },
+  "optimized": {
+   "queries": 2,
+   "correct": 2,
+   "errors": 0,
+   "total_ms": 322.96,
+   "rows_transferred": 7769,
+   "bytes_transferred": 172373,
+   "geomean_speedup": 9.356,
+   "geomean_bytes_reduction": 105.292
+  }
+ }
+}
