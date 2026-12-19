@@ -1,6 +1,7 @@
 [project]
 name = "fedq"
 version = "0.1.0"
+license = "MIT"
 description = "Federated database query engine over PostgreSQL, MongoDB, CSV and XML"
 requires-python = ">=3.12"
 dependencies = [

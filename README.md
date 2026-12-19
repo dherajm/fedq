@@ -187,3 +187,7 @@ FROM customers c JOIN shop_mongo.orders o ON c.customer_id = o.customer_id
 WHERE c.city = 'Bengaluru'
 GROUP BY c.name;
 ```
+
+## License
+
+Released under the [MIT License](LICENSE).
